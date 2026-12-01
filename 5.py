@@ -80,3 +80,16 @@ a = [1, 2, 3]
 for iii in range(10):
     iii += 1
 print(iii)
+
+
+def bee():
+    # yield 'b'
+    print('--')
+    # yield 'e'
+    # print('--')
+    # yield 'e'
+    return 'w'
+
+
+g = bee()
+# print(g)
