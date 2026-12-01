@@ -69,3 +69,56 @@ print(StrExtension.leave_alpha('__Stepik__()'))
 
 print(StrExtension.replace_all('Python', 'Ptn', '-'))
 print(StrExtension.replace_all('Stepik', 'stk', '#'))
+
+print()
+
+
+class CaseHelper:
+
+    @staticmethod
+    def is_snake(string):
+        if string.islower() and ' ' not in string:
+            return True
+        return False
+
+    @staticmethod
+    def is_upper_camel(string):
+        if not string.islower() and string[0].isupper():
+            return True
+        return False
+
+    @staticmethod
+    def to_snake(string):
+        string = string[0].lower() + string[1:]
+        return ''.join([i if i.islower() else f'_{i}'.lower() for i in string])
+
+    @staticmethod
+    def to_upper_camel(string):
+        string = string.capitalize()
+        return ''.join([i.capitalize() for i in string.split('_')])
+
+
+# '_' in string and   all(i.islower() for i in string)
+print(CaseHelper.is_snake('beegeek'))
+print(CaseHelper.is_snake('bee_geek'))
+print(CaseHelper.is_snake('Beegeek'))
+print(CaseHelper.is_snake('BeeGeek'))
+print()
+
+
+print(CaseHelper.to_snake('Beegeek'), 'Beegeek'.capitalize())
+print(CaseHelper.to_snake('BeeGeek'), 'BeeGeek'.capitalize())
+
+print(CaseHelper.to_upper_camel('beegeek'), 'beegeek'.capitalize())
+print(CaseHelper.to_upper_camel('bee_geek'), 'bee_geek'.capitalize())
+print()
+
+cases = ['assert_equal', 'tear_down', 'assertEqual', 'setUp', 'tearDown',
+         'run', 'exit', 'setup', 'AssertEqual', 'SetUp', 'ItsWednesdayMyDudes']
+
+for case in cases:
+    print(CaseHelper.is_upper_camel(case))
+
+
+print()
+print([i.islower() for i in ['assertEqual', 'setUp', 'tearDown']])
