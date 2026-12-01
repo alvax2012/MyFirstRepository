@@ -1,3 +1,6 @@
+import string
+
+
 class Pet:
     _count = 0
     # _objPet = []
@@ -34,3 +37,35 @@ pet3 = Pet('Rivet')
 print(Pet.first_pet().name)
 print(Pet.last_pet().name)
 print(Pet.num_of_pets(), pet1.first_pet().name)
+
+
+class StrExtension:
+    vwel_letters = ['a', 'e', 'i', 'o', 'u', 'y']
+    vwel_letters.extend([i.upper() for i in vwel_letters])
+    # def __init__(self, letters):
+    #     self.letters = letters
+
+    @staticmethod
+    def remove_vowels(letters):
+        # print('vwel_letters', StrExtension.vwel_letters)
+        return ''.join(i for i in letters if i not in StrExtension.vwel_letters)
+
+    @staticmethod
+    def leave_alpha(letters):
+        return ''.join(i for i in letters if i in string.ascii_letters)
+
+    @staticmethod
+    def replace_all(string, chars, char):
+        return ''.join(i if i not in chars else char for i in string)
+
+
+print()
+
+print(StrExtension.remove_vowels('Python'))
+print(StrExtension.remove_vowels('Stepik'))
+
+print(StrExtension.leave_alpha('Python111'))
+print(StrExtension.leave_alpha('__Stepik__()'))
+
+print(StrExtension.replace_all('Python', 'Ptn', '-'))
+print(StrExtension.replace_all('Stepik', 'stk', '#'))
