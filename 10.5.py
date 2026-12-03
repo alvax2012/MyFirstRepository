@@ -35,4 +35,7 @@ print()
 
 generator = alternating_sequence(10)
 
-print(*generator)
+# print(*generator)
+
+for i in generator:
+    print(i)

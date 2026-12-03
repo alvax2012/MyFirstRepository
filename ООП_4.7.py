@@ -122,3 +122,20 @@ for case in cases:
 
 print()
 print([i.islower() for i in ['assertEqual', 'setUp', 'tearDown']])
+
+
+class ElectricCar:
+    def __init__(self, color):
+        if not ElectricCar.is_valid(color):
+            raise ValueError
+        self._color = color
+
+    @staticmethod
+    def is_valid(data):
+        return isinstance(data, str) and data.isalpha()
+
+
+car = ElectricCar('black')
+
+print(ElectricCar.is_valid('yellow'))
+print(car.is_valid('yellow'))
