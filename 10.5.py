@@ -13,21 +13,25 @@ print(next(generator))
 print(next(generator))
 print(next(generator))
 
-print()
+print('--')
 
 
 def alternating_sequence(count=None):
     begin = 1
     while True:
+        print('=', begin)
         yield begin
-        begin += 1
-        if count == abs(begin):
+
+        begin = abs(begin) + 1
+
+        if count == abs(begin)-1:
             break
 
 
 generator = alternating_sequence()
 print(next(generator))
 print(next(generator))
+print()
 
 generator = alternating_sequence(10)
 
