@@ -22,7 +22,7 @@ def alternating_sequence(count=None):
         print('=', begin)
         yield begin
 
-        begin = abs(begin) + 1
+        begin = (abs(begin) + 1)*[-1, 1][(abs(begin) + 1) % 2]
 
         if count == abs(begin)-1:
             break
@@ -35,7 +35,16 @@ print()
 
 generator = alternating_sequence(10)
 
-# print(*generator)
+print(*generator)
 
-for i in generator:
-    print(i)
+# for i in generator:
+#     print(i)
+
+
+def primes(left, right):
+    while left != right:
+
+
+generator = primes(1, 15)
+
+print(*generator)
