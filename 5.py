@@ -93,3 +93,16 @@ def bee():
 
 g = bee()
 # print(g)
+
+
+def even_numbers(begin):
+    begin += begin % 2
+    while True:
+        yield begin
+        begin += 2
+
+
+evens2 = even_numbers(101)
+
+print(next(evens2))
+print(next(evens2))

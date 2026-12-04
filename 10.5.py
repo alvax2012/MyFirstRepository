@@ -1,3 +1,6 @@
+from datetime import date
+
+
 def simple_sequence():
     begin = 1
     while True:
@@ -35,16 +38,77 @@ print()
 
 generator = alternating_sequence(10)
 
-print(*generator)
+# print(*generator)
 
 # for i in generator:
 #     print(i)
 
 
 def primes(left, right):
+    left = left - 1 if left != 1 else left
     while left != right:
+        left += 1
+        if all(left % i for i in range(2, left)):
+            yield left
 
 
 generator = primes(1, 15)
 
 print(*generator)
+
+print()
+
+
+def reverse(sequence):
+    for i in range(len(sequence)-1, -1, -1):
+        yield sequence[i]
+
+
+print(*reverse([1, 2, 3, 4, 5]))
+
+print()
+
+
+def dates(start: date, count: int = None):
+    i = 0
+    while True:
+        try:
+            yield date.fromordinal(start.toordinal() + i)
+        except ValueError:
+            print('Error')
+
+        i += 1
+        if i == count:
+            break
+            # raise StopIteration
+
+
+generator = dates(date(2022, 3, 8))
+
+print(next(generator))
+print(next(generator))
+print(next(generator))
+
+print()
+# TEST_6:
+generator = dates(date(9999, 1, 7))
+
+for _ in range(348):
+    next(generator)
+
+print(next(generator))
+print(next(generator))
+print(next(generator))
+print(next(generator))
+print(next(generator))
+print(next(generator))
+print(next(generator))
+print(next(generator))
+print(next(generator))
+print(next(generator))
+print(next(generator))
+
+try:
+    print(next(generator))
+except StopIteration:
+    print('Error')
