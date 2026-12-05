@@ -81,18 +81,27 @@ for iii in range(10):
     iii += 1
 print(iii)
 
+print()
 
-def bee():
+
+def bee(i=1):
     # yield 'b'
+    i = 7
     print('--')
-    # yield 'e'
-    # print('--')
-    # yield 'e'
-    return 'w'
+    yield i
+    i += 1
+    print('2--')
+    yield i
+    print('3--')
+    # return 'w'
 
 
 g = bee()
 # print(g)
+print(next(g))
+print(next(g))
+# print(next(g))
+print()
 
 
 def even_numbers(begin):
@@ -106,3 +115,32 @@ evens2 = even_numbers(101)
 
 print(next(evens2))
 print(next(evens2))
+
+print()
+
+
+def bee():
+    print('--')
+    yield 'b'
+    yield 'e'
+    yield 'e'
+    print('--')
+
+
+t = bee()
+
+print(next(t))
+print(next(t))
+print(next(t))
+print(next(t))
+# try:
+#     print('---')
+#     print(next(t))
+#     print(next(t))
+#     print(next(t))
+#     print(next(t))
+# except StopIteration:
+#     pass
+
+# for elem in bee():
+#     print(elem)

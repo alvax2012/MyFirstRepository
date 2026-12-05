@@ -75,12 +75,10 @@ def dates(start: date, count: int = None):
         try:
             yield date.fromordinal(start.toordinal() + i)
         except ValueError:
-            print('Error')
-
+            break
         i += 1
         if i == count:
             break
-            # raise StopIteration
 
 
 generator = dates(date(2022, 3, 8))
@@ -112,3 +110,16 @@ try:
     print(next(generator))
 except StopIteration:
     print('Error')
+
+
+print()
+
+
+def card_deck('пик'):
+
+
+generator = card_deck('пик')
+
+print(next(generator))
+print(next(generator))
+print(next(generator))
