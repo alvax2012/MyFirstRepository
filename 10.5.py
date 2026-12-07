@@ -115,11 +115,82 @@ except StopIteration:
 print()
 
 
-def card_deck('пик'):
+def card_deck(suit=None):
+    suits = ['пик', 'треф', 'бубен', 'червей']
+    if suit:
+        suits.remove(suit)
+    ranks = ['2', '3', '4', '5', '6', '7', '8',
+             '9', '10', 'валет', 'дама', 'король', 'туз']
+    idx = 0
+
+    while True:
+        if idx >= len(ranks)*len(suits):
+            raise StopIteration
+
+        suit_idx = idx // len(ranks)
+        rank_idx = idx % len(ranks)
+
+        # if suits[suit_idx] == suit:
+        #     continue
+
+        # card =
+        idx += 1
+        print(idx, suit_idx, rank_idx, len(ranks)*len(suits))
+        yield f'{ranks[rank_idx]} {suits[suit_idx]}'
 
 
-generator = card_deck('пик')
+generator = card_deck()
 
-print(next(generator))
-print(next(generator))
-print(next(generator))
+# print(next(generator))
+# print(next(generator))
+# print(next(generator))
+# print(next(generator))
+# print(next(generator))
+# print(next(generator))
+# print(next(generator))
+# print(next(generator))
+# print(next(generator))
+# print(next(generator))
+# print(next(generator))
+# print(next(generator))
+# print(next(generator))
+# print(next(generator))
+# print(next(generator))
+# print(next(generator))
+# print(next(generator))
+# print(next(generator))
+# print(next(generator))
+# print(next(generator))
+# print(next(generator))
+# print(next(generator))
+# print(next(generator))
+# print(next(generator))
+# print(next(generator))
+# print(next(generator))
+# print(next(generator))
+# print(next(generator))
+# print(next(generator))
+# print(next(generator))
+# print(next(generator))
+# print(next(generator))
+# print(next(generator))
+# print(next(generator))
+# print(next(generator))
+# print(next(generator))
+# print(next(generator))
+# print(next(generator))
+# print(next(generator))
+# print(next(generator))
+# print(next(generator))
+# print(next(generator))
+# print(next(generator))
+# print(next(generator))
+# print(next(generator))
+# print(next(generator))
+# print(next(generator))
+# print(next(generator))
+
+generator = card_deck('треф')
+cards = [next(generator) for _ in range(40)]
+
+print(*cards)
