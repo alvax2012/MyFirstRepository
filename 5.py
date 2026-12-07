@@ -132,15 +132,15 @@ t = bee()
 print(next(t))
 print(next(t))
 print(next(t))
-print(next(t))
-# try:
-#     print('---')
-#     print(next(t))
-#     print(next(t))
-#     print(next(t))
-#     print(next(t))
-# except StopIteration:
-#     pass
+# print(next(t))
+try:
+    print('---')
+    print(next(t))
+    print(next(t))
+    print(next(t))
+    print(next(t))
+except StopIteration:
+    pass
 
 # for elem in bee():
 #     print(elem)
