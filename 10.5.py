@@ -124,23 +124,23 @@ def card_deck(suit=None):
     idx = 0
 
     while True:
-        if idx >= len(ranks)*len(suits):
-            raise StopIteration
+        if idx > len(ranks)*len(suits)-1:
+            idx = 0
 
         suit_idx = idx // len(ranks)
         rank_idx = idx % len(ranks)
-
-        # if suits[suit_idx] == suit:
-        #     continue
-
-        # card =
-        idx += 1
-        print(idx, suit_idx, rank_idx, len(ranks)*len(suits))
+        # print(idx, suit_idx, rank_idx, len(ranks)*len(suits))
         yield f'{ranks[rank_idx]} {suits[suit_idx]}'
+        idx += 1
 
 
-generator = card_deck()
+generator = card_deck('треф')
 
+# print(next(generator))
+# print(next(generator))
+# print(next(generator))
+# print(next(generator))
+# print(next(generator))
 # print(next(generator))
 # print(next(generator))
 # print(next(generator))
