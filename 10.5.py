@@ -194,3 +194,16 @@ generator = card_deck('треф')
 cards = [next(generator) for _ in range(40)]
 
 print(*cards)
+
+
+def numbers(start):
+    if not isinstance(start, int):
+        raise TypeError('Аргументом должно быть целое число')
+    yield start
+    yield from numbers(start + 1)
+
+
+for index, number in enumerate(numbers(3)):
+    if index > 5:
+        break
+    print(number)
