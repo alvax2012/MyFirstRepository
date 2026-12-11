@@ -207,3 +207,27 @@ for index, number in enumerate(numbers(3)):
     if index > 5:
         break
     print(number)
+
+
+print()
+
+
+def matrix_by_elem(matrix):
+    for i in matrix:
+        yield from i
+
+
+matrix = [[1, 2, 3],
+          [4, 5, 6],
+          [7, 8, 9]]
+
+print(*matrix_by_elem(matrix))
+
+
+def palindromes():
+
+
+generator = palindromes()
+numbers = [next(generator) for _ in range(30)]
+
+print(*numbers)
