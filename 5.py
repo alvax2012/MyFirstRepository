@@ -144,3 +144,12 @@ except StopIteration:
 
 # for elem in bee():
 #     print(elem)
+
+
+def chain(*iterables):
+    for it in iterables:
+        yield from it
+
+
+for i in chain('AB', [1, 2], (4, 5), {'name': 'Timur', 'age': 29}):
+    print(i, end=' ')

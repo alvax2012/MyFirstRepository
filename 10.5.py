@@ -223,11 +223,49 @@ matrix = [[1, 2, 3],
 
 print(*matrix_by_elem(matrix))
 
+print()
 
-def palindromes():
+
+def palindromes(n=1):
+    while True:
+        yield from (i for i in range(n) if str(i) == str(i)[::-1])
+        n += 1
+
+
+#
+
+# def palindromes(i=1):
+#     yield from palindr()
+
+# def palindromes(i=1):/
+#     s = str(i)
+#     yield from (k for k in range(i) if s == s[::-1])
+#     i += 1
+
+    # s = str(i)
+    # if s == s[::-1]:
+    #     yield i
+    # yield from palindromes(i + 1)
 
 
 generator = palindromes()
+# print(next(generator))
+# print(next(generator))
 numbers = [next(generator) for _ in range(30)]
 
 print(*numbers)
+
+print()
+
+
+# def numbers(start):
+#     if not isinstance(start, int):
+#         raise TypeError('Аргументом должно быть целое число')
+#     yield start
+#     yield from numbers(start + 1)
+
+
+# for index, number in enumerate(numbers(3)):
+#     if index > 5:
+#         break
+#     print(number)
