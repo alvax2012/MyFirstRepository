@@ -228,32 +228,23 @@ print()
 
 def palindromes(n=1):
     while True:
-        yield from (i for i in range(n) if str(i) == str(i)[::-1])
+        # print('=', n)
+        yield from (i for i in range(n, n+1) if str(i) == str(i)[::-1])
         n += 1
+        # print('==', n)
 
 
-#
-
-# def palindromes(i=1):
-#     yield from palindr()
-
-# def palindromes(i=1):/
-#     s = str(i)
-#     yield from (k for k in range(i) if s == s[::-1])
-#     i += 1
-
-    # s = str(i)
-    # if s == s[::-1]:
-    #     yield i
-    # yield from palindromes(i + 1)
-
+# def palindromes():
+#     yield from (k for k in range(56) if str(k) == str(k)[::-1])
 
 generator = palindromes()
 # print(next(generator))
 # print(next(generator))
-numbers = [next(generator) for _ in range(30)]
 
-print(*numbers)
+for _ in range(12):
+    print(next(generator))
+
+# print(*numbers)
 
 print()
 
@@ -269,3 +260,39 @@ print()
 #     if index > 5:
 #         break
 #     print(number)
+
+
+# def flatten(nested_list, l=[]):
+#     for i in nested_list:
+#         if isinstance(i, list):
+#             flatten(i)
+#         else:
+#             l.append(i)
+#     return l
+
+
+def flatten(nested_list):
+    for i in nested_list:
+        if isinstance(i, list):
+            flatten(i)
+            # yield from i
+        else:
+            return
+        yield from i
+
+    # if isinstance(i, list):
+    #     flatten(i)
+    # else:
+    #     l.append(i)
+
+
+generator = flatten([[1, 2], [[3]], [[4], 5]])
+
+print(*generator)
+
+
+# def tt():
+#     yield from (i for i in range(10, 11) if str(i) == str(i)[::-1])
+
+
+# print(next(tt()))
