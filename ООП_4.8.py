@@ -1,4 +1,5 @@
 from functools import singledispatchmethod
+from datetime import date, timedelta
 
 
 class Negator:
@@ -67,3 +68,66 @@ Formatter.format({1: True, 0: False})
 
 Formatter.format([10, 20, 30, 40, 50])
 Formatter.format(([1, 3], [2, 4, 6]))
+
+
+class BirthInfo:
+    @singledispatchmethod
+    def __init__(self, date):
+        raise TypeError('Аргумент переданного типа не поддерживается')
+
+    @__init__.register(date)
+    def __init__date(self, date_dt):
+        self.birth_date = date_dt
+
+    @__init__.register(str)
+    def __init__str(self, date_str):
+        try:
+            self.birth_date = date.fromisoformat(date_str)
+        except ValueError:
+            raise TypeError('Аргумент переданного типа не поддерживается')
+
+    @__init__.register
+    def __init__tuple(self, date_tuple: list | tuple):
+        try:
+            self.birth_date = date(*date_tuple)
+        except (TypeError, ValueError):
+            raise TypeError(
+                'Аргумент переданного типа не поддерживается') from None
+
+    @property
+    def age(self):
+        return (date.today() - self.birth_date).days // 365.25
+
+
+birthinfo1 = BirthInfo('2020-09-18')
+birthinfo2 = BirthInfo(date(2010, 10, 10))
+birthinfo3 = BirthInfo([2016, 1, 1])
+
+print(birthinfo1.birth_date)
+print(birthinfo2.birth_date)
+print(birthinfo3.birth_date)
+
+print(birthinfo1.age)
+print(birthinfo2.age)
+print(birthinfo3.age)
+
+
+# TEST_9:
+birth_dates = [
+    ['2020', 1, 1],
+    ['2020', '1', '1'],
+    (2020, '1', '1'),
+    ('2020', '1', '1'),
+    (2020, '1', 1),
+    ('2020', 1, 1),
+    [2020, 1, 32],
+    [2020, 13, 1],
+    (2020, 1, 32),
+    (2020, 13, 1)
+]
+
+for birth_date in birth_dates:
+    try:
+        birthinfo = BirthInfo(birth_date)
+    except TypeError as e:
+        print(e)

@@ -275,10 +275,8 @@ def flatten(nested_list):
     for i in nested_list:
         if isinstance(i, list):
             yield from flatten(i)
-            # yield from i
         else:
-            return
-        yield i
+            yield i
 
     # if isinstance(i, list):
     #     flatten(i)
@@ -286,7 +284,7 @@ def flatten(nested_list):
     #     l.append(i)
 
 
-generator = flatten([[1, 2], [[3]], [[4], 5]])
+generator = flatten([[1, 2], [[3]], [[4], 5], 777])
 
 print(*generator)
 
