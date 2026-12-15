@@ -274,11 +274,11 @@ print()
 def flatten(nested_list):
     for i in nested_list:
         if isinstance(i, list):
-            flatten(i)
+            yield from flatten(i)
             # yield from i
         else:
             return
-        yield from i
+        yield i
 
     # if isinstance(i, list):
     #     flatten(i)
