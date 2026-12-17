@@ -38,19 +38,28 @@ print()
 
 
 class Config:
-    def __new__(cls):
-        return Class.
+    _instance = None
+    _initialized = False
 
-    def __init__(self, program_name, ):
-        self.program_name = program_name
-        self.environment = environment
-        self.loglevel = loglevel
-        self.version = version
+    def __new__(cls, *args, **kwargs):
+        if cls._instance is None:                       # при первом вызове создаем объект
+            cls._instance = object.__new__(cls)
+        return cls._instance
+
+    def __init__(self):
+        if not self.__class__._initialized:
+            self.program_name = 'program_name'
+            self.environment = 'environment'
+            self.loglevel = 'loglevel'
+            self.version = 'version'
+            self.__class__._initialized = True
 
 
 config = Config()
-
+print(config.version)
+config1 = Config()
 print(config.program_name)
 print(config.environment)
 print(config.loglevel)
-print(config.version)
+# print(config.version)
+print(config1.version)
