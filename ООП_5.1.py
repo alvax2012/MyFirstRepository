@@ -33,3 +33,24 @@ cat = Cat('Кемаль')
 
 print(type(cat))
 print(cat.name)
+
+print()
+
+
+class Config:
+    def __new__(cls):
+        return Class.
+
+    def __init__(self, program_name, ):
+        self.program_name = program_name
+        self.environment = environment
+        self.loglevel = loglevel
+        self.version = version
+
+
+config = Config()
+
+print(config.program_name)
+print(config.environment)
+print(config.loglevel)
+print(config.version)
