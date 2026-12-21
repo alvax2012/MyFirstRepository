@@ -23,13 +23,35 @@ persons = [Person('E. M. Ashe', 'American', 'male', 1867, 1941),
            Person('Shura_Stone', 'Russian', 'male', 2000, 0),
            Person('Jon Bale', 'Swedish', 'male', 2000, 0)]
 
-
-def pers1(persons):
-    m = persons[0].bird
-    if i < m:
-        m = i
+# li = iter(persons)
 
 
-print(*(i.name for i in persons if i.nationality == 'Swedish' and i.death != 0))
+def pers_min(persons):
+    # m = persons[0].bird
+    m = next(persons)
+    k = 1
+    for i in persons:
+        if i.birth < m.birth:
+            m = i.name
+        # k += 1
+    return m
+
+
+print(pers_min(i for i in persons if i.nationality ==
+      'Swedish' and i.death != 0 and i.sex == 'male'))
+print(min((i for i in persons if i.nationality == 'Swedish' and i.death !=
+      0 and i.sex == 'male'), key=lambda x: x.birth).name)
 
 # print(persons[1])
+
+it = iter([1, 2, 3])
+
+# for i in it:
+#     print(i)
+
+
+def tt(it):
+    yield from it
+
+
+print('=',  '--', *tt(it), '==', *it)
