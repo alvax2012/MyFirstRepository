@@ -38,8 +38,8 @@ def pers_min(persons):
 
 
 print(pers_min(i for i in persons if i.nationality ==
-      'Swedish' and i.death != 0 and i.sex == 'male'))
-print(min((i for i in persons if i.nationality == 'Swedish' and i.death !=
+      'Swedish' and i.death == 0 and i.sex == 'male'))
+print(max((i for i in persons if i.nationality == 'Swedish' and i.death !=
       0 and i.sex == 'male'), key=lambda x: x.birth).name)
 
 # print(persons[1])
