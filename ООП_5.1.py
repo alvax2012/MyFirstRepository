@@ -63,3 +63,7 @@ print(config.environment)
 print(config.loglevel)
 # print(config.version)
 print(config1.version)
+
+print(config)
+print(str(config))
+print(repr(config))

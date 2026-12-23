@@ -1,4 +1,4 @@
-
+from datetime import date, timedelta, datetime
 
 from collections import namedtuple
 for index, (name, ip) in enumerate(set(((1, 2), (3, 4))), 1):
@@ -55,3 +55,171 @@ def tt(it):
 
 
 print('=',  '--', *tt(it), '==', *it)
+print()
+
+
+def parse_ranges(ranges: str):
+    j = 1
+    for i in (k for i in ranges.split(',') for k in i.split('-')):
+        if j % 2 == 0:
+            yield from range(int(i0), int(i)+1)
+        j += 1
+        i0 = i
+
+
+def parse_ranges(ranges):
+    inter1 = (rang.split('-') for rang in ranges.split(','))
+    return (i for inter in inter1 for i in range(int(inter[0]), int(inter[1])+1))
+
+
+print(*parse_ranges('1-2,4-4,8-10'))
+
+
+numbers = ((a, b) for a, b in ([1, 2], [3, 4]))
+
+for a, b in numbers:
+    print(range(a, b + 1))
+
+
+def filter_names(names, ignore_char, max_names):
+    names_ignore_char = (
+        i for i in names if i[0].upper() != ignore_char.upper())
+    names_ignore_num = (i for i in names_ignore_char if i.isalpha())
+    i = 1
+    for _ in names_ignore_num:
+        if i > max_names:
+            break
+        yield _
+        i += 1
+
+
+def filter_names(names, ignore_char, max_names):
+    ignore_char = ignore_char.lower()
+
+    filtered_by_first_char = (
+        name for name in names
+        if not name.lower().startswith(ignore_char)
+    )
+
+    filtered_by_digits = (
+        name for name in filtered_by_first_char
+        if not any(ch.isdigit() for ch in name)
+    )
+
+    for name, _ in zip(filtered_by_digits, range(max_names)):
+        yield name
+
+
+def filter_names(names, ignore_char, max_names):
+    f_names_1 = (name for name in names if name.lower()
+                 [0] != ignore_char.lower())
+    f_names_2 = (name for name in f_names_1 if all(
+        not n.isnumeric() for n in name))
+
+    yield from (name for i, name in enumerate(f_names_2, 1) if i <= max_names)
+
+
+def filter_names(names, ignore_char, max_names):
+    start_without_chars = (
+        name for name in names if not name.startswith(ignore_char.upper()))
+    start_without_digits = (
+        name for name in start_without_chars if all(map(str.isalpha, name)))
+
+    for _ in range(max_names):
+        try:
+            yield next(start_without_digits)
+        except StopIteration:
+            return
+
+
+data = ['Dima', 'Timur', 'Arthur', 'Anri20', 'Arina', 'German', 'Ruslan']
+
+print(*filter_names(data, 'D', 3))
+
+print()
+
+with open('data.csv', encoding='utf-8') as file:
+    file_lines = (line for line in file)
+    line_values = (line.rstrip().split(',') for line in file_lines)
+    line_values_a = (i for i in line_values if i[2] == 'a')
+    print(sum(int(i[1]) for i in line_values_a))
+
+    # for line in file:
+    #     print(line.strip('\n'))
+
+    # data = file.read()
+    # print(type(data))
+    # for line in data.splitlines():
+    #     print(line.split(','))
+
+with open('data.csv', encoding='utf-8') as file:
+    data_rows = (line.strip().split(',') for line in file)
+    total_a_round = sum(int(amt) for _, amt, rnd in data_rows if rnd == 'a')
+    print(total_a_round, type(data_rows))
+
+print()
+
+
+def years_days(year):
+    return (date(year, 1, 1) + timedelta(days=i) for i in range(367) if date(year, 1, 1) + timedelta(days=i) < date(year+1, 1, 1))
+
+
+def years_days(year):
+    start = date(year, 1, 1)
+    end = date(year + 1, 1, 1)
+    return (date.fromordinal(i) for i in range(start.toordinal(), end.toordinal()))
+
+
+def years_days(year):
+    first_day = date(year, 1, 1)
+    days_in_year = (date(year+1, 1, 1) - date(year, 1, 1)).days
+
+    yield from (first_day + timedelta(days=i) for i in range(days_in_year))
+
+
+dates = years_days(2022)
+
+print(next(dates))
+print(next(dates))
+print(next(dates))
+print(next(dates))
+
+
+print(datetime(2022, 12, 31).date())
+
+print()
+
+
+def nonempty_lines(file):
+    with open(file, encoding='utf-8') as fl:
+        line_strip = (line.strip('\n') for line in fl if line.strip())
+        yield from (line if len(line) <= 25 else '...' for line in line_strip)
+
+    # return data_rows
+
+    # file_lines = (line for line in file)
+    # line_values = (line.rstrip().split(',') for line in file_lines)
+    # line_values_a = (i for i in line_values if i[2] == 'a')
+
+
+lines = nonempty_lines('file1.txt')
+
+print(*lines)
+
+
+print()
+
+
+def txt_to_dict(file='planets.txt'):
+    d = {}
+    with open(file, encoding='utf-8') as fl:
+        line_strip = (line.strip('\n') for line in fl if line.strip())
+        # ((k) for line in line_strip for k in line.split('='))
+        l1 = (l.split('=') for l in line_strip)
+        print(*((((k, v)) for k, v in l1)))
+
+
+planets = txt_to_dict()
+
+print((planets))
+# print(next(planets))
