@@ -213,19 +213,12 @@ print('--')
 def txt_to_dict(file='planets.txt'):
     d = {}
     with open(file, encoding='utf-8') as fl:
-        line_strip = (line.strip('\n') for line in fl if line.strip())
-
-        # ((k) for line in line_strip for k in line.split('='))
-        # l1 = (l.split('=') for l in line_strip)
-        # print(*((((k, v)) for k, v in l1)))
-
-        j = 0
+        line_strip = (line.strip('\n') for line in fl)
+        j = 1
         while True:
             if j % 4 == 0:
-                yield result
-
-                result = dict((k.strip(), v.strip())
-                              for line in line_strip for k, v in [line.split('=', 1)])
+                yield from dict((k.strip(), v.strip()) for line in line_strip for k, v in [line.split('=', 1)])
+            j += 1
 
 
 planets = txt_to_dict()
