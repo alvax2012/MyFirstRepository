@@ -217,7 +217,7 @@ def txt_to_dict(file='planets.txt'):
         j = 1
         while True:
             if j % 4 == 0:
-                yield from dict((k.strip(), v.strip()) for line in line_strip for k, v in [line.split('=', 1)])
+                yield dict((k.strip(), v.strip()) for line in line_strip for k, v in [line.split('=', 1)])
             j += 1
 
 
