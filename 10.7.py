@@ -256,3 +256,37 @@ def txt_to_dict():
 planets = txt_to_dict()
 
 print(*planets)
+
+print()
+
+
+class Rectangle:
+    def __init__(self, length, width):
+        self.length = length
+        self.width = width
+
+    def __str__(self):
+        return f'Rectangle({self.length}, {self.width})'
+        # Rectangle( < длина прямоугольника > , < ширина прямоугольника > )
+
+    def __repr__(self):
+        return f"Rectangle({self.length}, {self.width})"
+
+    def dd(self):
+        pass
+
+    def gg(self):
+        pass
+
+
+rectangle = Rectangle(1, 2)
+
+print(str(rectangle))
+print(repr(rectangle))
+
+
+print(dir(Rectangle))
+print(dir(rectangle))
+print()
+print(rectangle.__dict__)
+print(Rectangle.__dict__)
