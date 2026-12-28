@@ -290,3 +290,11 @@ print(dir(rectangle))
 print()
 print(rectangle.__dict__)
 print(Rectangle.__dict__)
+
+print()
+
+def
+
+numbers = [1, 2, 2, 3, 4, 5, 5, 5]
+
+print(*unique(numbers))
