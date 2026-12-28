@@ -213,15 +213,46 @@ print('--')
 def txt_to_dict(file='planets.txt'):
     d = {}
     with open(file, encoding='utf-8') as fl:
-        line_strip = (line.strip('\n') for line in fl)
-        j = 1
-        while True:
-            if j % 4 == 0:
-                yield dict((k.strip(), v.strip()) for line in line_strip for k, v in [line.split('=', 1)])
-            j += 1
+        # line_strip = ((eval(repr(l.strip('\n')))) for l in fl)
+        line_strip = (l.strip('\n') if l.strip() else ' = ' for l in fl)
+        line_t = ((k, v)
+                  for l in line_strip for k, v in [l.split('=', 1)])
+        # yield from line_strip
+        for l in line_t:
+            if l != (' ', ' '):
+                # print(l)
+                d[l[0].strip()] = l[1].strip()
+            else:
+                # print(d)
+                yield d
+                d = {}
+        yield d
+
+
+def planet_features(file):
+    features = {}
+    for _ in range(4):
+        key, value = file.readline().strip().split(' = ')
+        features[key] = value
+    return features
+
+
+def txt_to_dict():
+    with open('planets.txt') as file:
+        line = 'lets some yield'
+        while line:
+            # print('==', line)
+            yield planet_features(file)
+            line = file.readline()
+            print('==', line)
+
+
+def txt_to_dict():
+    with open('planets.txt', encoding='utf-8') as file:
+        res = [i.split('\n') for i in file.read().split('\n\n')]
+        yield from ({j.split(' = ')[0]: j.split(' = ')[1] for j in i} for i in res)
 
 
 planets = txt_to_dict()
 
 print(*planets)
-# print(next(planets))
