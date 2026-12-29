@@ -293,8 +293,19 @@ print(Rectangle.__dict__)
 
 print()
 
-def
+
+def unique(iterable):
+    d = set()
+    return (i for i in iterable if not (i in d or d.add(i)))
+
 
 numbers = [1, 2, 2, 3, 4, 5, 5, 5]
 
 print(*unique(numbers))
+
+# d = {1: 2, 3: 4}
+# for i in [1, 3, 6, 6]:
+#     if d.setdefault(i, True):
+#         print(d.items())
+
+# print('---', d.items())
